@@ -1,18 +1,27 @@
 import React from 'react'
-import Header from './components/Header'
-import Main from './components/main'
-import Footer from './components/Footer'
-import Form from './components/Form'
-import Parent from './components/parent'
+import {Routes,Route,Link} from 'react-router-dom';
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Conatct";
+import NotFound from './pages/NotFound';
+
 
 const App = () => {
   return (
     <div>
-      <Header title="My React Learning App" />
-      <Main />
-      <Form/>
-      <Parent />
-      <Footer year ="2025"  company ="Nikhil Tech" />  
+      <>
+      <nav>
+        <Link to="/">HOME</Link>
+        <Link to="/about">ABOUT</Link>
+        <Link to="/contact">CONTACT</Link>  
+        </nav></>
+
+        <Routes>
+          <Route path='/' element={<Home/>}/>
+          <Route path='/about' element={<About/>}/>
+          <Route path='/contact' element={<Contact/>}/>
+          <Route path='*' element={<NotFound/>}/>
+        </Routes>
     </div>
   )
 }
