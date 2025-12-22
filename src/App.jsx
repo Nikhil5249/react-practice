@@ -6,6 +6,7 @@ import Contact from "./pages/Conatct";
 import NotFound from './pages/NotFound';
 
 
+
 const App = () => {
   return (
     <div>
